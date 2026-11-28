@@ -42,6 +42,37 @@ export const siteContent = {
   },
   projects: [
     {
+      title: "Swarm Kit + Swarm Inspector",
+      summary: "A multi-agent development workflow for Claude Code, plus a live 3D desktop app that shows the agent swarm working in real time.",
+      problem:
+        "Single-chat AI coding is hard to trust and hard to observe: one agent plans, writes, tests, and reviews its own work, and there is no clear record of who did what or why.",
+      built:
+        "Built a reusable kit that turns any project into an agent swarm, plus Swarm Inspector, a desktop app that streams every agent handoff live through Claude Code hooks and Supabase.",
+      description:
+        "An architect agent plans each feature into work orders. Backend and frontend swarms (builder, tester, security, QA, docs) carry them out in parallel, and an inspector agent reviews the run through its own MCP server and writes lessons back for the next one. Saying \"swarm kit\" in any project sets the whole workflow up.",
+      highlights: [
+        "12 specialized Claude Code subagents with scoped tools and model tiers: Opus to plan and review, Sonnet to build, Haiku to check",
+        "Hook-based event pipeline: local monthly logs plus background upload to a key-gated Supabase function behind row level security",
+        "Swarm Inspector: live 3D view of every handoff, installable as a desktop app, with alerts on critical security findings",
+        "Inspector agent reads each run through a custom MCP server and feeds lessons back to the architect",
+        "Security built in: an OWASP-based standard, critical findings block a work order, and a hook stops the coordinator from editing code itself"
+      ],
+      stack: ["Claude Code", "Python", "MCP", "Supabase", "PostgreSQL", "Three.js", "JavaScript"],
+      techLine: "Claude Code (subagents, hooks), Python, MCP, Supabase/PostgreSQL, Three.js, JavaScript",
+      impact:
+        "Turns AI-assisted coding into an observable, repeatable process with review and security checks built in. Its first test run built a small full-stack app while the inspector sent work back for fixes.",
+      links: {
+        github: "https://github.com/clarkt1822/swarm-kit",
+        demo: "#",
+        caseStudy: "#"
+      },
+      primaryLink: {
+        label: "GitHub",
+        href: "https://github.com/clarkt1822/swarm-kit"
+      },
+      accent: "glow" as const
+    },
+    {
       title: "Custom E-Commerce Site - Client Project",
       summary: "Custom WordPress + WooCommerce theme built from scratch for a B2B research-compound supplier, with a compliance-first storefront, age-gated access, and structured product documentation.",
       problem:
