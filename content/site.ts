@@ -43,24 +43,24 @@ export const siteContent = {
   projects: [
     {
       title: "Swarm Kit + Swarm Inspector",
-      summary: "A multi-agent development workflow for Claude Code, plus a live 3D desktop app that shows the agent swarm working in real time.",
+      summary: "A multi-agent development workflow for Claude Code, plus a live 3D desktop app that shows agent swarms, and any Claude Code session, working in real time.",
       problem:
-        "Single-chat AI coding is hard to trust and hard to observe: one agent plans, writes, tests, and reviews its own work, and there is no clear record of who did what or why.",
+        "Single-chat AI coding is hard to trust and hard to observe: one agent plans, writes, tests, and reviews its own work, and there is no clear record of what it actually did.",
       built:
-        "Built a reusable kit that turns any project into an agent swarm, plus Swarm Inspector, a desktop app that streams every agent handoff live through Claude Code hooks and Supabase.",
+        "Built a reusable kit that turns any project into an agent swarm, and Swarm Inspector, a desktop app that visualizes both swarm runs and everyday Claude Code activity through Claude Code hooks.",
       description:
-        "An architect agent plans each feature into work orders. Backend and frontend swarms (builder, tester, security, QA, docs) carry them out in parallel, and an inspector agent reviews the run through its own MCP server and writes lessons back for the next one. Saying \"swarm kit\" in any project sets the whole workflow up.",
+        "An architect agent plans each feature into work orders. Backend and frontend swarms (builder, tester, security, QA, docs) carry them out in parallel, and an inspector agent reviews the run through its own MCP server and writes lessons back for the next one. Swarm Inspector shows those runs live from Supabase, and a second mode shows everything Claude Code does in any project, read from local logs that never leave the machine.",
       highlights: [
         "12 specialized Claude Code subagents with scoped tools and model tiers: Opus to plan and review, Sonnet to build, Haiku to check",
-        "Hook-based event pipeline: local monthly logs plus background upload to a key-gated Supabase function behind row level security",
-        "Swarm Inspector: live 3D view of every handoff, installable as a desktop app, with alerts on critical security findings",
-        "Inspector agent reads each run through a custom MCP server and feeds lessons back to the architect",
+        "Two live views: swarm runs (work orders moving through build, test, security, QA, docs, review) and Claude activity for any project (files read and edited, commands, searches, subagents)",
+        "Hook-based pipelines: swarm events upload to a key-gated Supabase function behind row level security; Claude activity stays local, with prompts never recorded and tokens redacted",
+        "Installable desktop app with a 3D Three.js graph, per-project picker, files-touched table, and alerts on critical security findings",
         "Security built in: an OWASP-based standard, critical findings block a work order, and a hook stops the coordinator from editing code itself"
       ],
       stack: ["Claude Code", "Python", "MCP", "Supabase", "PostgreSQL", "Three.js", "JavaScript"],
       techLine: "Claude Code (subagents, hooks), Python, MCP, Supabase/PostgreSQL, Three.js, JavaScript",
       impact:
-        "Turns AI-assisted coding into an observable, repeatable process with review and security checks built in. Its first test run built a small full-stack app while the inspector sent work back for fixes.",
+        "Turns AI-assisted coding into an observable, repeatable process with review and security checks built in, and makes any Claude Code session visible as it happens. Its first swarm run built a small full-stack app while the inspector sent work back for fixes.",
       links: {
         github: "https://github.com/clarkt1822/swarm-kit",
         demo: "#",
